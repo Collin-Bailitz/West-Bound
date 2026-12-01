@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<story startScene="start">
+    <scene id="start" ending="false">
+        <title>Starting Point</title>
+        <description>You and your small family of four hear of a trend of citizens moving westward into new frontier. You are filled with the promises of better land and the allure of a new future. You consult your family and they approve of taking the journey. The very next day a stranger approaches you explaining that they know of a safe route to take. You tell your family this, but when you finish retelling the encounter, they look unsure as the individual could be untrustworthy.  As the head of the family, it's your choice.</description>
+        <choices>
+            <choice id="use_the_strangers_map" nextScene="n_pjy8iwj">
+                <text>Use the stranger's map</text>
+            </choice>
+            <choice id="use_your_own_map" nextScene="n_vjzpuhl">
+                <text>Use your own map</text>
+            </choice>
+        </choices>
+    </scene>
+    <scene id="n_pjy8iwj" ending="false">
+        <title>Stranger's Map</title>
+        <description>You decided to take the stranger's map. Upon prepping for leaving, you open it up to see various letters and notes inside. You keep them for later. You look closer at the map. There are two routes written in, either start south with the river or head west into the plains. The plains are quiet but there will likely be little help. The river boasts resources, but bandits and crooks lurk in the waters.</description>
+        <choices>
+            <choice id="head_south_towards_the_river" nextScene="head_south_towards_the_river">
+                <text>Head South towards the River</text>
+            </choice>
+            <choice id="head_west_into_the_plains" nextScene="head_west_into_the_plains">
+                <text>Head West into the Plains</text>
+            </choice>
+        </choices>
+    </scene>
+    <scene id="n_vjzpuhl" ending="false">
+        <title>Take Your Own Map</title>
+        <description>You spend a few days crafting your own map by asking those around town and other trusted sources. After putting everything together, it is clear that you can take two different paths: the river in the south or the plains to the west. The plains are quiet but there will likely be little help. The river boasts resources, but bandits and crooks lurk in the waters.</description>
+        <choices>
+            <choice id="head_south_towards_the_river" nextScene="head_south_towards_the_river">
+                <text>Head South towards the River</text>
+            </choice>
+            <choice id="head_west_into_the_plains" nextScene="head_west_into_the_plains">
+                <text>Head West into the Plains</text>
+            </choice>
+        </choices>
+    </scene>
+    <scene id="head_south_towards_the_river" ending="false">
+        <title>Head South Towards the River</title>
+        <description>You pack the wagon and head south. The river promises a clear path, but rumors of outlaws linger near its banks. As you walk by the rushing waters, you hear rustling nearby. Your children are scared. Investigate?</description>
+        <choices>
+            <choice id="investigate_noise" nextScene="n_woj4pwc">
+                <text>Investigate Noise</text>
+            </choice>
+            <choice id="move_along" nextScene="n_pbn0uo1">
+                <text>Move Along</text>
+            </choice>
+        </choices>
+    </scene>
+    <scene id="head_west_into_the_plains" ending="true">
+        <!-- UNFINISHED: no choices written for this scene yet; treated as an ending. -->
+        <title>Head West into the Plains</title>
+        <description>You decide to brave the vast open plains to the west. The land is flat and seemingly endless, a true test of endurance.</description>
+        <choices/>
+    </scene>
+    <scene id="n_woj4pwc" ending="false">
+        <title>Investigate the Noise</title>
+        <description>You motion for your family to stay behind the wagon while you step toward the brush. The rustling stops, then starts again—closer now, heavy boots snapping twigs. Your youngest grabs your coat hem, whispering that she sees a glint of metal through the leaves. A man steps out with his hands raised, but his belt holds a Navy Colt and his eyes track your wagon’s cargo with practiced speed. The river roar suddenly seems very far away. What do you do?</description>
+        <choices>
+            <choice id="tell_your_family_to_run_back_to_the_rive" nextScene="tell_your_family_to_run_back_to_the_rive">
+                <text>Tell your family to run back to the river</text>
+            </choice>
+            <choice id="demand_he_state_his_business" nextScene="demand_he_state_his_business">
+                <text>Demand he state his business</text>
+            </choice>
+        </choices>
+    </scene>
+    <scene id="n_pbn0uo1" ending="false">
+        <title>Move Along</title>
+        <description>You decide to not investigate the noise and continue along. Within a few hours it stopped. Perhaps there was nothing to be afraid of. As the sun sets, it's time to setup camp. As you glance to find a clearing near the river, you find another camp. Approach them?</description>
+        <choices>
+            <choice id="approach_the_camp" nextScene="approach_the_camp">
+                <text>Approach the camp</text>
+            </choice>
+            <choice id="find_another_spot" nextScene="find_another_spot">
+                <text>Find another spot</text>
+            </choice>
+        </choices>
+    </scene>
+    <scene id="tell_your_family_to_run_back_to_the_rive" ending="true">
+        <!-- UNFINISHED: no choices written for this scene yet; treated as an ending. -->
+        <title>Tell Your Family to Run Back to the River</title>
+        <description>You instruct your family to flee towards the river, prioritizing their safety above all else. This might create a diversion or put them out of immediate danger, but leaves you alone with the stranger.</description>
+        <choices/>
+    </scene>
+    <scene id="demand_he_state_his_business" ending="true">
+        <!-- UNFINISHED: no choices written for this scene yet; treated as an ending. -->
+        <title>Demand He State His Business</title>
+        <description>You challenge the man directly, asking his intentions. His reaction will determine the next steps, potentially revealing if he is a threat or simply a traveler.</description>
+        <choices/>
+    </scene>
+    <scene id="approach_the_camp" ending="true">
+        <!-- UNFINISHED: no choices written for this scene yet; treated as an ending. -->
+        <title>Approach the Camp</title>
+        <description>You walk towards the flickering firelight, hoping for friendly faces and shared warmth. Your family stays close behind you, a mixture of curiosity and apprehension on their faces.</description>
+        <choices/>
+    </scene>
+    <scene id="find_another_spot" ending="true">
+        <!-- UNFINISHED: no choices written for this scene yet; treated as an ending. -->
+        <title>Find Another Spot</title>
+        <description>You decide against approaching the strangers. You lead your family further down the riverbank, looking for a secluded spot where you can set up camp undisturbed, even if it means a colder, lonelier night.</description>
+        <choices/>
+    </scene>
+</story>

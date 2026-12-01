@@ -1,0 +1,194 @@
+/* West Bound: A Trail of Choices */
+
+:root {
+    --wood-dark: #1f130b;
+    --wood: #3a2414;
+    --parchment: #f4e8cf;
+    --parchment-light: #fbf4e2;
+    --ink: #3b2412;
+    --ink-soft: #6b5238;
+    --rust: #8b3a1e;
+    --rust-dark: #6a2a14;
+    --gold: #c9973a;
+    --border: #c9b185;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    color: var(--ink);
+    background:
+            radial-gradient(ellipse at top, rgba(201, 151, 58, 0.18), transparent 60%),
+            repeating-linear-gradient(90deg, var(--wood-dark) 0 6px, var(--wood) 6px 12px);
+    background-attachment: fixed;
+}
+
+.page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+}
+
+/* Header */
+.site-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--parchment);
+    text-transform: uppercase;
+    letter-spacing: 0.35em;
+    font-size: 0.85rem;
+}
+.site-header span {
+    display: inline-block;
+    padding: 0 1rem;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 0.4rem;
+}
+
+/* Parchment card */
+.card {
+    background: var(--parchment);
+    background-image: linear-gradient(180deg, var(--parchment-light), var(--parchment));
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2rem 2.25rem 2.25rem;
+    box-shadow:
+            0 0 0 6px rgba(0, 0, 0, 0.25),
+            0 18px 40px rgba(0, 0, 0, 0.55),
+            inset 0 0 60px rgba(139, 90, 43, 0.15);
+}
+
+h1 {
+    margin: 0 0 1rem;
+    font-size: 2rem;
+    line-height: 1.2;
+    color: var(--rust-dark);
+    text-align: center;
+}
+h1::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 3px;
+    margin: 0.75rem auto 0;
+    background: var(--gold);
+    border-radius: 2px;
+}
+
+.narrative {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    margin: 1.5rem 0 2rem;
+}
+.narrative::first-letter {
+    float: left;
+    font-size: 3.4rem;
+    line-height: 0.9;
+    padding: 0.2rem 0.5rem 0 0;
+    color: var(--rust);
+    font-weight: bold;
+}
+
+/* Choices */
+.choices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.choice-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 1rem 1.25rem 1rem 2.6rem;
+    position: relative;
+    font: inherit;
+    font-size: 1.05rem;
+    color: var(--ink);
+    background: var(--parchment-light);
+    border: 2px solid var(--rust);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.choice-btn::before {
+    content: "\27A4";           /* arrow */
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--rust);
+    transition: color 0.15s;
+}
+.choice-btn:hover,
+.choice-btn:focus-visible {
+    background: var(--rust);
+    color: var(--parchment-light);
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    outline: none;
+}
+.choice-btn:hover::before,
+.choice-btn:focus-visible::before { color: var(--gold); }
+.choice-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* Primary button (start / restart) */
+.btn-primary {
+    display: block;
+    margin: 2rem auto 0;
+    padding: 0.9rem 2.5rem;
+    font: inherit;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--parchment-light);
+    background: var(--rust);
+    border: 2px solid var(--rust-dark);
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--rust-dark);
+    transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+}
+.btn-primary:hover { background: var(--rust-dark); }
+.btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--rust-dark); }
+.btn-primary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Misc text */
+.progress {
+    margin: 2rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border);
+    text-align: center;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--ink-soft);
+}
+
+.intro { text-align: center; font-size: 1.15rem; line-height: 1.8; }
+
+.ending-label {
+    text-align: center;
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    font-size: 0.8rem;
+    color: var(--gold);
+}
+
+.error-card { border-color: var(--rust); }
+.error-card h1 { color: var(--rust); }
+.error-card a { color: var(--rust-dark); font-weight: bold; }
+
+/* Small screens */
+@media (max-width: 520px) {
+    .card { padding: 1.5rem 1.25rem 1.75rem; }
+    h1 { font-size: 1.6rem; }
+    .narrative { font-size: 1.05rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
