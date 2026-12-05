@@ -1,0 +1,26 @@
+<!ELEMENT story (scene+)>
+        <!ATTLIST story
+                startScene IDREF #REQUIRED
+                xmlns CDATA #FIXED "http://westbound.example/story"
+                xmlns:xsi CDATA #FIXED "http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation CDATA #FIXED "http://westbound.example/story story.xsd"
+                >
+
+        <!ELEMENT scene (title, description, choices)>
+        <!ATTLIST scene
+                id ID #REQUIRED
+                ending (true | false) #REQUIRED
+                >
+
+        <!ELEMENT title (#PCDATA)>
+        <!ELEMENT description (#PCDATA)>
+
+        <!ELEMENT choices (choice*)>
+
+        <!ELEMENT choice (text)>
+        <!ATTLIST choice
+                id ID #REQUIRED
+                nextScene IDREF #REQUIRED
+                >
+
+        <!ELEMENT text (#PCDATA)>

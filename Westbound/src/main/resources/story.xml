@@ -1,5 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<story startScene="start">
+<!DOCTYPE story SYSTEM "story.dtd">
+<story  xmlns="http://westbound.example/story"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://westbound.example/story story.xsd"
+        startScene="start">
     <scene id="start" ending="false">
         <title>Starting Point</title>
         <description>You and your small family of four hear of a trend of citizens moving westward into new frontier. You are filled with the promises of better land and the allure of a new future. You consult your family and they approve of taking the journey. The very next day a stranger approaches you explaining that they know of a safe route to take. You tell your family this, but when you finish retelling the encounter, they look unsure as the individual could be untrustworthy.  As the head of the family, it's your choice.</description>
@@ -142,10 +146,10 @@
         <title>Hear the Stranger Out</title>
         <description>You tell the young stranger that you will listen, but your family comes first. He explains that a bridge downstream has been damaged and offers to show you a safer way forward. His directions may save time...or lead you into trouble.</description>
         <choices>
-            <choice id="n_fk7ip9l_choice_1" nextScene="n_fk7ip9l_choice_1">
+            <choice id="n_fk7ip9l_choice_1_option" nextScene="n_fk7ip9l_choice_1">
                 <text>Accept his directions cautiously</text>
             </choice>
-            <choice id="n_fk7ip9l_choice_2" nextScene="n_fk7ip9l_choice_2">
+            <choice id="n_fk7ip9l_choice_2_option" nextScene="n_fk7ip9l_choice_2">
                 <text>Ask him to prove he knows the route</text>
             </choice>
         </choices>
@@ -154,10 +158,10 @@
         <title>Refuse His Help</title>
         <description>You decline to trust the stranger. He watches as you return to your family, then disappears into the brush. You still have to choose whether to remain near the river or seek a safer route inland.</description>
         <choices>
-            <choice id="n_6hah1e4_choice_1" nextScene="n_6hah1e4_choice_1">
+            <choice id="n_6hah1e4_choice_1_option" nextScene="n_6hah1e4_choice_1">
                 <text>Continue along the river</text>
             </choice>
-            <choice id="n_6hah1e4_choice_2" nextScene="n_6hah1e4_choice_2">
+            <choice id="n_6hah1e4_choice_2_option" nextScene="n_6hah1e4_choice_2">
                 <text>Turn inland toward higher ground</text>
             </choice>
         </choices>
@@ -166,10 +170,10 @@
         <title>Proceed</title>
         <description>The travelers make room for your family near the fire. Their leader, Mrs. Bell, explains that several wagons are planning to leave together in the morning. She asks whether you intend to join them.</description>
         <choices>
-            <choice id="n_yg1agzu_choice_1" nextScene="n_yg1agzu_choice_1">
+            <choice id="n_yg1agzu_choice_1_option" nextScene="n_yg1agzu_choice_1">
                 <text>Travel with the group</text>
             </choice>
-            <choice id="n_yg1agzu_choice_2" nextScene="n_yg1agzu_choice_2">
+            <choice id="n_yg1agzu_choice_2_option" nextScene="n_yg1agzu_choice_2">
                 <text>Travel independently</text>
             </choice>
         </choices>
@@ -178,10 +182,10 @@
         <title>N Fq0Pacf</title>
         <description>You settle beneath the trees and keep the wagon close. During the night, an unfamiliar animal circles the camp. In the morning, you find that one of the horses has pulled loose from its tether.</description>
         <choices>
-            <choice id="n_fq0pacf_choice_1" nextScene="n_fq0pacf_choice_1">
+            <choice id="n_fq0pacf_choice_1_option" nextScene="n_fq0pacf_choice_1">
                 <text>Follow the tracks immediately</text>
             </choice>
-            <choice id="n_fq0pacf_choice_2" nextScene="n_fq0pacf_choice_2">
+            <choice id="n_fq0pacf_choice_2_option" nextScene="n_fq0pacf_choice_2">
                 <text>Secure the camp before searching</text>
             </choice>
         </choices>
@@ -190,10 +194,10 @@
         <title>N 2Zsd06D</title>
         <description>You camp close to the river, where water is easy to collect. Before dawn, rain begins upstream. The river grows louder, and your family wakes to find the water approaching the edge of camp.</description>
         <choices>
-            <choice id="n_2zsd06d_choice_1" nextScene="n_2zsd06d_choice_1">
+            <choice id="n_2zsd06d_choice_1_option" nextScene="n_2zsd06d_choice_1">
                 <text>Move the wagon to higher ground</text>
             </choice>
-            <choice id="n_2zsd06d_choice_2" nextScene="n_2zsd06d_choice_2">
+            <choice id="n_2zsd06d_choice_2_option" nextScene="n_2zsd06d_choice_2">
                 <text>Stay and reinforce the camp</text>
             </choice>
         </choices>
@@ -202,10 +206,10 @@
         <title>Go and see what lies ahead</title>
         <description>You guide the wagon toward the distant shape. It turns out to be a small trading post, little more than a storehouse and a fenced well. A few travelers are gathered outside, and a notice warns that water is scarce farther west.</description>
         <choices>
-            <choice id="n_3o9qf2j_choice_1" nextScene="n_3o9qf2j_choice_1">
+            <choice id="n_3o9qf2j_choice_1_option" nextScene="n_3o9qf2j_choice_1">
                 <text>Visit the trading post</text>
             </choice>
-            <choice id="n_3o9qf2j_choice_2" nextScene="n_3o9qf2j_choice_2">
+            <choice id="n_3o9qf2j_choice_2_option" nextScene="n_3o9qf2j_choice_2">
                 <text>Observe from a distance first</text>
             </choice>
         </choices>
@@ -214,10 +218,10 @@
         <title>Go Around</title>
         <description>You turn away from the distant shape and continue across the open grassland. The wagon wheels sink into a stretch of soft earth, slowing your progress. The sky is clear now, but dark clouds gather far to the west.</description>
         <choices>
-            <choice id="n_rc5in8u_choice_1" nextScene="n_rc5in8u_choice_1">
+            <choice id="n_rc5in8u_choice_1_option" nextScene="n_rc5in8u_choice_1">
                 <text>Take the shorter route across the low ground</text>
             </choice>
-            <choice id="n_rc5in8u_choice_2" nextScene="n_rc5in8u_choice_2">
+            <choice id="n_rc5in8u_choice_2_option" nextScene="n_rc5in8u_choice_2">
                 <text>Make a wide detour over firmer ground</text>
             </choice>
         </choices>
@@ -226,10 +230,10 @@
         <title>N Y59Nsj8</title>
         <description>You reach the river and find your family crouched behind a stand of willows. Everyone is safe, but your spouse says they heard more than one person moving through the brush. You must decide how to proceed.</description>
         <choices>
-            <choice id="n_y59nsj8_choice_1" nextScene="n_y59nsj8_choice_1">
+            <choice id="n_y59nsj8_choice_1_option" nextScene="n_y59nsj8_choice_1">
                 <text>Cross the river while there is daylight</text>
             </choice>
-            <choice id="n_y59nsj8_choice_2" nextScene="n_y59nsj8_choice_2">
+            <choice id="n_y59nsj8_choice_2_option" nextScene="n_y59nsj8_choice_2">
                 <text>Wait until the strangers leave</text>
             </choice>
         </choices>
@@ -238,10 +242,10 @@
         <title>N 6Fmeln9</title>
         <description>You keep your position and call out that your family has already left. The man in the brush hesitates. He says he only wants food, but a second voice answers from farther up the bank.</description>
         <choices>
-            <choice id="n_6fmeln9_choice_1" nextScene="n_6fmeln9_choice_1">
+            <choice id="n_6fmeln9_choice_1_option" nextScene="n_6fmeln9_choice_1">
                 <text>Offer a small amount of food</text>
             </choice>
-            <choice id="n_6fmeln9_choice_2" nextScene="n_6fmeln9_choice_2">
+            <choice id="n_6fmeln9_choice_2_option" nextScene="n_6fmeln9_choice_2">
                 <text>Back away toward open ground</text>
             </choice>
         </choices>
