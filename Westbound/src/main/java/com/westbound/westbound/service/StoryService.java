@@ -2,6 +2,7 @@ package com.westbound.westbound.service;
 
 import com.westbound.westbound.model.Choice;
 import com.westbound.westbound.model.Scene;
+import com.westbound.westbound.model.Location;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
@@ -26,9 +27,11 @@ import java.net.URL;
 public class StoryService {
     private final Map<String, Scene> scenes = new LinkedHashMap<>();
     private String startSceneId;
+    private final Map<String, Location> locations = new LinkedHashMap<>();
 
     public StoryService(String resourcePath) {
         load(resourcePath);
+        loadLocations("/locations.xml");
         validate();
     }
 
@@ -36,7 +39,13 @@ public class StoryService {
     public Scene getStartScene() { return scenes.get(startSceneId); }
     public Scene getScene(String id) { return scenes.get(id); }
     public int getSceneCount() { return scenes.size(); }
+    public Location getLocation(String id) {
+        return locations.get(id);
+    }
 
+    public Map<String, Location> getLocations() {
+        return Map.copyOf(locations);
+    }
     private void load(String resourcePath) {
 
             URL storyUrl = StoryService.class.getResource(resourcePath);
@@ -110,6 +119,71 @@ public class StoryService {
             throw new IllegalStateException("Could not load story: " + e.getMessage(), e);
         }
     }
+    private void loadLocations(String resourcePath) {
+        URL locationsUrl = StoryService.class.getResource(resourcePath);
+
+        if (locationsUrl == null) {
+            throw new IllegalStateException("Locations file not found: " + resourcePath);
+        }
+
+        try (InputStream in = locationsUrl.openStream()) {
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+
+            factory.setNamespaceAware(true);
+            factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+            factory.setXIncludeAware(false);
+            factory.setExpandEntityReferences(false);
+
+            InputSource inputSource = new InputSource(in);
+            inputSource.setSystemId(locationsUrl.toExternalForm());
+
+            DocumentBuilder builder = factory.newDocumentBuilder();
+            Document doc = builder.parse(inputSource);
+
+            NodeList locationNodes = doc.getElementsByTagNameNS(
+                    "http://westbound.example/locations",
+                    "location"
+            );
+
+            for (int i = 0; i < locationNodes.getLength(); i++) {
+                Element el = (Element) locationNodes.item(i);
+
+                String id = el.getAttribute("id");
+                String name = childLocationText(el, "name");
+                String description = childLocationText(el, "description");
+
+                if (id.isBlank()) {
+                    throw new IllegalStateException("A location is missing its id.");
+                }
+
+                if (locations.containsKey(id)) {
+                    throw new IllegalStateException("Duplicate location id: " + id);
+                }
+
+                locations.put(id, new Location(id, name, description));
+            }
+
+        } catch (IllegalStateException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new IllegalStateException(
+                    "Could not load locations: " + e.getMessage(), e
+            );
+        }
+    }
+
+    private String childLocationText(Element parent, String tag) {
+        NodeList nodes = parent.getElementsByTagNameNS(
+                "http://westbound.example/locations",
+                tag
+        );
+
+        if (nodes.getLength() == 0) return "";
+
+        return nodes.item(0).getTextContent()
+                .replaceAll("\\s+", " ")
+                .trim();
+    }
 
     private Scene parseScene(Element el) {
         String id = el.getAttribute("id");
@@ -119,7 +193,10 @@ public class StoryService {
         String locationId = el.getAttribute("locationId");
 
         List<Choice> choices = new ArrayList<>();
-        NodeList choiceNodes = el.getElementsByTagName("choice");
+        NodeList choiceNodes = el.getElementsByTagNameNS(
+                "http://westbound.example/story",
+                "choice"
+        );
         for (int i = 0; i < choiceNodes.getLength(); i++) {
             Element c = (Element) choiceNodes.item(i);
             String choiceId = c.getAttribute("id");
@@ -139,9 +216,16 @@ public class StoryService {
     }
 
     private String childText(Element parent, String tag) {
-        NodeList nodes = parent.getElementsByTagName(tag);
+        NodeList nodes = parent.getElementsByTagNameNS(
+                "http://westbound.example/story",
+                tag
+        );
+
         if (nodes.getLength() == 0) return "";
-        return nodes.item(0).getTextContent().replaceAll("\\s+", " ").trim();
+
+        return nodes.item(0).getTextContent()
+                .replaceAll("\\s+", " ")
+                .trim();
     }
 
     private void validate() {
@@ -149,23 +233,36 @@ public class StoryService {
             throw new IllegalStateException("Start scene does not exist: '" + startSceneId + "'");
         }
         for (Scene scene : scenes.values()) {
-            if (scene.isEnding() && !scene.getChoices().isEmpty()) {
-                throw new IllegalStateException("Ending scene '" + scene.getId() + "' must not have choices.");
+
+            String locationId = scene.getLocationId();
+
+            if (locationId == null || !locations.containsKey(locationId)) {
+                throw new IllegalStateException(
+                        "Scene '" + scene.getId()
+                                + "' references missing or invalid location '"
+                                + locationId + "'."
+                );
             }
-            if (!scene.isEnding() && scene.getChoices().isEmpty()) {
-                throw new IllegalStateException("Scene '" + scene.getId() + "' is not an ending but has no choices.");
+        for (Scene scene1 : scenes.values()) {
+            if (scene1.isEnding() && !scene1.getChoices().isEmpty()) {
+                throw new IllegalStateException("Ending scene '" + scene1.getId() + "' must not have choices.");
+            }
+            if (!scene1.isEnding() && scene1.getChoices().isEmpty()) {
+                throw new IllegalStateException("Scene '" + scene1.getId() + "' is not an ending but has no choices.");
             }
             List<String> seen = new ArrayList<>();
-            for (Choice choice : scene.getChoices()) {
+            for (Choice choice : scene1.getChoices()) {
                 if (seen.contains(choice.getId())) {
-                    throw new IllegalStateException("Scene '" + scene.getId() + "' has duplicate choice id: " + choice.getId());
+                    throw new IllegalStateException("Scene '" + scene1.getId() + "' has duplicate choice id: " + choice.getId());
                 }
                 seen.add(choice.getId());
                 if (!scenes.containsKey(choice.getNextSceneId())) {
                     throw new IllegalStateException("Choice '" + choice.getId() + "' in scene '"
-                            + scene.getId() + "' points to missing scene '" + choice.getNextSceneId() + "'.");
+                            + scene1.getId() + "' points to missing scene '" + choice.getNextSceneId() + "'.");
                 }
             }
         }
     }
 }
+}
+

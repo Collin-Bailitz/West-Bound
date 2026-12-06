@@ -10,6 +10,7 @@
         <!ATTLIST scene
                 id ID #REQUIRED
                 ending (true | false) #REQUIRED
+                locationId CDATA #REQUIRED
                 >
 
         <!ELEMENT title (#PCDATA)>

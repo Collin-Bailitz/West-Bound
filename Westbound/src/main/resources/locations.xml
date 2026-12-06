@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<locations xmlns="http://westbound.example/locations">
+
+    <location id="loc_start">
+        <name>Starting Point</name>
+        <description>Your journey begins here.</description>
+    </location>
+
+    <location id="loc_plains">
+        <name>Plains</name>
+        <description>Broad and spacious.</description>
+    </location>
+
+    <location id="loc_river">
+        <name>River</name>
+        <description>Tranquil and ambient.</description>
+    </location>
+    <location id="loc_ending">
+        <name>Ending</name>
+        <description>You did it!</description>
+    </location>
+
+    <location id="loc_unassigned">
+        <name>Default</name>
+        <description>This area can take you anywhere.</description>
+    </location>
+
+
+</locations>
