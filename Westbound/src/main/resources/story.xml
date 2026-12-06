@@ -1,6 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<story startScene="start">
-    <scene id="start" ending="false">
+<!DOCTYPE story SYSTEM "story.dtd">
+<story  xmlns="http://westbound.example/story"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://westbound.example/story story.xsd"
+        startScene="start">
+    <scene id="start" ending="false" locationId="loc_start">
         <title>Starting Point</title>
         <description>You and your small family of four hear of a trend of citizens moving westward into new frontier. You are filled with the promises of better land and the allure of a new future. You consult your family and they approve of taking the journey. The very next day a stranger approaches you explaining that they know of a safe route to take. You tell your family this, but when you finish retelling the encounter, they look unsure as the individual could be untrustworthy.  As the head of the family, it's your choice.</description>
         <choices>
@@ -12,7 +16,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_pjy8iwj" ending="false">
+    <scene id="n_pjy8iwj" ending="false" locationId="loc_start">
         <title>Stranger's Map</title>
         <description>You decided to take the stranger's map. Upon prepping for leaving, you open it up to see various letters and notes inside. You keep them for later. You look closer at the map. There are two routes written in, either start south with the river or head west into the plains. The plains are quiet but there will likely be little help. The river boasts resources, but bandits and crooks lurk in the waters.</description>
         <choices>
@@ -24,7 +28,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_vjzpuhl" ending="false">
+    <scene id="n_vjzpuhl" ending="false" locationId="loc_start">
         <title>Take your own map</title>
         <description>You spend a few days crafting your own map by asking those around town and other trusted sources. After putting everything together, it is clear that you can take two different paths: the river in the south or the plains to the west. The plains are quiet but there will likely be little help. The river boasts resources, but bandits and crooks lurk in the waters.</description>
         <choices>
@@ -36,7 +40,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="head_south_towards_the_river" ending="false">
+    <scene id="head_south_towards_the_river" ending="false" locationId="loc_river">
         <title>Head South Towards The River</title>
         <description>You pack the wagon and head south. The river promises a clear path, but rumors of outlaws linger near its banks. As you walk by the rushing waters, you hear rustling nearby. Your children are scared. Investigate?</description>
         <choices>
@@ -48,7 +52,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="head_west_into_the_plains" ending="false">
+    <scene id="head_west_into_the_plains" ending="false" locationId="loc_plains">
         <title>Head West Into The Plains</title>
         <description>You decide to brave the vast open plains to the west. The land is flat and seemingly endless, a true test of endurance. Upon taking a gaze, you see something in the distance.</description>
         <choices>
@@ -60,7 +64,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_woj4pwc" ending="false">
+    <scene id="n_woj4pwc" ending="false" locationId="loc_river">
         <title>Investigate the Noise</title>
         <description> You motion for your family to stay behind the wagon while you step toward the brush. The rustling stops, then starts again—closer now, heavy boots snapping twigs. Your youngest grabs your coat hem, whispering that she sees a glint of metal through the leaves. A man steps out with his hands raised, but his belt holds a Navy Colt and his eyes track your wagon’s cargo with practiced speed. The river roar suddenly seems very far away. What do you do?</description>
         <choices>
@@ -72,7 +76,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_pbn0uo1" ending="false">
+    <scene id="n_pbn0uo1" ending="false" locationId="loc_river">
         <title>Move Along</title>
         <description>You decide to not investigate the noise and continue along. Within a few hours it stopped. Perhaps there was nothing to be afraid of. As the sun sets, it's time to setup camp. As you glance to find a clearing near the river, you find another camp. Approach them?</description>
         <choices>
@@ -84,7 +88,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="tell_your_family_to_run_back_to_the_rive" ending="false">
+    <scene id="tell_your_family_to_run_back_to_the_rive" ending="false" locationId="loc_unassigned">
         <title>Tell Your Family To Run Back To The Rive</title>
         <description>You motion for your family to stay behind the wagon while you step toward the brush. The rustling stops, then starts again—closer now, heavy boots snapping twigs. Your youngest grabs your coat hem, knuckles white. You peel their fingers free and push them toward the river.
 
@@ -100,7 +104,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="demand_he_state_his_business" ending="false">
+    <scene id="demand_he_state_his_business" ending="false" locationId="loc_unassigned">
         <title>Demand He State His Business</title>
         <description>The rustling stops, then starts again—closer, heavy boots snapping twigs. You step toward the brush.
 
@@ -117,7 +121,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="approach_the_camp" ending="false">
+    <scene id="approach_the_camp" ending="false" locationId="loc_unassigned">
         <title>Approach The Camp</title>
         <description>You walk towards the flickering firelight, hoping for friendly faces and shared warmth. Your family stays close behind you, a mixture of curiosity and apprehension on their faces. </description>
         <choices>
@@ -126,7 +130,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="find_another_spot" ending="false">
+    <scene id="find_another_spot" ending="false" locationId="loc_unassigned">
         <title>Find Another Spot</title>
         <description>You decide against approaching the strangers. You lead your family further down the riverbank, looking for a secluded spot where you can set up camp undisturbed, even if it means a colder, lonelier night. Sleep by the trees or closer to the river?</description>
         <choices>
@@ -138,115 +142,115 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_fk7ip9l" ending="false">
+    <scene id="n_fk7ip9l" ending="false" locationId="loc_unassigned">
         <title>Hear the Stranger Out</title>
         <description>You tell the young stranger that you will listen, but your family comes first. He explains that a bridge downstream has been damaged and offers to show you a safer way forward. His directions may save time...or lead you into trouble.</description>
         <choices>
-            <choice id="n_fk7ip9l_choice_1" nextScene="n_fk7ip9l_choice_1">
+            <choice id="n_fk7ip9l_choice_1_option" nextScene="n_fk7ip9l_choice_1">
                 <text>Accept his directions cautiously</text>
             </choice>
-            <choice id="n_fk7ip9l_choice_2" nextScene="n_fk7ip9l_choice_2">
+            <choice id="n_fk7ip9l_choice_2_option" nextScene="n_fk7ip9l_choice_2">
                 <text>Ask him to prove he knows the route</text>
             </choice>
         </choices>
     </scene>
-    <scene id="n_6hah1e4" ending="false">
+    <scene id="n_6hah1e4" ending="false" locationId="loc_unassigned">
         <title>Refuse His Help</title>
         <description>You decline to trust the stranger. He watches as you return to your family, then disappears into the brush. You still have to choose whether to remain near the river or seek a safer route inland.</description>
         <choices>
-            <choice id="n_6hah1e4_choice_1" nextScene="n_6hah1e4_choice_1">
+            <choice id="n_6hah1e4_choice_1_option" nextScene="n_6hah1e4_choice_1">
                 <text>Continue along the river</text>
             </choice>
-            <choice id="n_6hah1e4_choice_2" nextScene="n_6hah1e4_choice_2">
+            <choice id="n_6hah1e4_choice_2_option" nextScene="n_6hah1e4_choice_2">
                 <text>Turn inland toward higher ground</text>
             </choice>
         </choices>
     </scene>
-    <scene id="n_yg1agzu" ending="false">
+    <scene id="n_yg1agzu" ending="false" locationId="loc_unassigned">
         <title>Proceed</title>
         <description>The travelers make room for your family near the fire. Their leader, Mrs. Bell, explains that several wagons are planning to leave together in the morning. She asks whether you intend to join them.</description>
         <choices>
-            <choice id="n_yg1agzu_choice_1" nextScene="n_yg1agzu_choice_1">
+            <choice id="n_yg1agzu_choice_1_option" nextScene="n_yg1agzu_choice_1">
                 <text>Travel with the group</text>
             </choice>
-            <choice id="n_yg1agzu_choice_2" nextScene="n_yg1agzu_choice_2">
+            <choice id="n_yg1agzu_choice_2_option" nextScene="n_yg1agzu_choice_2">
                 <text>Travel independently</text>
             </choice>
         </choices>
     </scene>
-    <scene id="n_fq0pacf" ending="false">
+    <scene id="n_fq0pacf" ending="false" locationId="loc_unassigned">
         <title>N Fq0Pacf</title>
         <description>You settle beneath the trees and keep the wagon close. During the night, an unfamiliar animal circles the camp. In the morning, you find that one of the horses has pulled loose from its tether.</description>
         <choices>
-            <choice id="n_fq0pacf_choice_1" nextScene="n_fq0pacf_choice_1">
+            <choice id="n_fq0pacf_choice_1_option" nextScene="n_fq0pacf_choice_1">
                 <text>Follow the tracks immediately</text>
             </choice>
-            <choice id="n_fq0pacf_choice_2" nextScene="n_fq0pacf_choice_2">
+            <choice id="n_fq0pacf_choice_2_option" nextScene="n_fq0pacf_choice_2">
                 <text>Secure the camp before searching</text>
             </choice>
         </choices>
     </scene>
-    <scene id="n_2zsd06d" ending="false">
+    <scene id="n_2zsd06d" ending="false" locationId="loc_unassigned">
         <title>N 2Zsd06D</title>
         <description>You camp close to the river, where water is easy to collect. Before dawn, rain begins upstream. The river grows louder, and your family wakes to find the water approaching the edge of camp.</description>
         <choices>
-            <choice id="n_2zsd06d_choice_1" nextScene="n_2zsd06d_choice_1">
+            <choice id="n_2zsd06d_choice_1_option" nextScene="n_2zsd06d_choice_1">
                 <text>Move the wagon to higher ground</text>
             </choice>
-            <choice id="n_2zsd06d_choice_2" nextScene="n_2zsd06d_choice_2">
+            <choice id="n_2zsd06d_choice_2_option" nextScene="n_2zsd06d_choice_2">
                 <text>Stay and reinforce the camp</text>
             </choice>
         </choices>
     </scene>
-    <scene id="n_3o9qf2j" ending="false">
+    <scene id="n_3o9qf2j" ending="false" locationId="loc_unassigned">
         <title>Go and see what lies ahead</title>
         <description>You guide the wagon toward the distant shape. It turns out to be a small trading post, little more than a storehouse and a fenced well. A few travelers are gathered outside, and a notice warns that water is scarce farther west.</description>
         <choices>
-            <choice id="n_3o9qf2j_choice_1" nextScene="n_3o9qf2j_choice_1">
+            <choice id="n_3o9qf2j_choice_1_option" nextScene="n_3o9qf2j_choice_1">
                 <text>Visit the trading post</text>
             </choice>
-            <choice id="n_3o9qf2j_choice_2" nextScene="n_3o9qf2j_choice_2">
+            <choice id="n_3o9qf2j_choice_2_option" nextScene="n_3o9qf2j_choice_2">
                 <text>Observe from a distance first</text>
             </choice>
         </choices>
     </scene>
-    <scene id="n_rc5in8u" ending="false">
+    <scene id="n_rc5in8u" ending="false" locationId="loc_unassigned">
         <title>Go Around</title>
         <description>You turn away from the distant shape and continue across the open grassland. The wagon wheels sink into a stretch of soft earth, slowing your progress. The sky is clear now, but dark clouds gather far to the west.</description>
         <choices>
-            <choice id="n_rc5in8u_choice_1" nextScene="n_rc5in8u_choice_1">
+            <choice id="n_rc5in8u_choice_1_option" nextScene="n_rc5in8u_choice_1">
                 <text>Take the shorter route across the low ground</text>
             </choice>
-            <choice id="n_rc5in8u_choice_2" nextScene="n_rc5in8u_choice_2">
+            <choice id="n_rc5in8u_choice_2_option" nextScene="n_rc5in8u_choice_2">
                 <text>Make a wide detour over firmer ground</text>
             </choice>
         </choices>
     </scene>
-    <scene id="n_y59nsj8" ending="false">
+    <scene id="n_y59nsj8" ending="false" locationId="loc_unassigned">
         <title>N Y59Nsj8</title>
         <description>You reach the river and find your family crouched behind a stand of willows. Everyone is safe, but your spouse says they heard more than one person moving through the brush. You must decide how to proceed.</description>
         <choices>
-            <choice id="n_y59nsj8_choice_1" nextScene="n_y59nsj8_choice_1">
+            <choice id="n_y59nsj8_choice_1_option" nextScene="n_y59nsj8_choice_1">
                 <text>Cross the river while there is daylight</text>
             </choice>
-            <choice id="n_y59nsj8_choice_2" nextScene="n_y59nsj8_choice_2">
+            <choice id="n_y59nsj8_choice_2_option" nextScene="n_y59nsj8_choice_2">
                 <text>Wait until the strangers leave</text>
             </choice>
         </choices>
     </scene>
-    <scene id="n_6fmeln9" ending="false">
+    <scene id="n_6fmeln9" ending="false" locationId="loc_unassigned">
         <title>N 6Fmeln9</title>
         <description>You keep your position and call out that your family has already left. The man in the brush hesitates. He says he only wants food, but a second voice answers from farther up the bank.</description>
         <choices>
-            <choice id="n_6fmeln9_choice_1" nextScene="n_6fmeln9_choice_1">
+            <choice id="n_6fmeln9_choice_1_option" nextScene="n_6fmeln9_choice_1">
                 <text>Offer a small amount of food</text>
             </choice>
-            <choice id="n_6fmeln9_choice_2" nextScene="n_6fmeln9_choice_2">
+            <choice id="n_6fmeln9_choice_2_option" nextScene="n_6fmeln9_choice_2">
                 <text>Back away toward open ground</text>
             </choice>
         </choices>
     </scene>
-    <scene id="n_3o9qf2j_choice_1" ending="false">
+    <scene id="n_3o9qf2j_choice_1" ending="false" locationId="loc_unassigned">
         <title>Visit the trading post</title>
         <description>The keeper offers water and supplies at a steep price. While bargaining, you hear that a storm damaged the main trail.</description>
         <choices>
@@ -255,7 +259,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_3o9qf2j_choice_2" ending="false">
+    <scene id="n_3o9qf2j_choice_2" ending="false" locationId="loc_unassigned">
         <title>Observe from a distance first</title>
         <description>You watch the post for a while and notice that travelers are being directed toward a narrow pass. You cannot tell whether the advice is sound.</description>
         <choices>
@@ -264,7 +268,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_3o9qf2j_next_chapter_1" ending="false">
+    <scene id="n_3o9qf2j_next_chapter_1" ending="false" locationId="loc_unassigned">
         <title>The Trail Continues</title>
         <description>After considering what has happened, you gather your family and continue west. The immediate danger has passed, but the trail ahead presents another test: your supplies are limited, and the weather is changing.</description>
         <choices>
@@ -276,7 +280,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_3o9qf2j_chapter_2_path_1" ending="false">
+    <scene id="n_3o9qf2j_chapter_2_path_1" ending="false" locationId="loc_unassigned">
         <title>Careful Progress</title>
         <description>You take time to assess the trail before moving on. The decision costs daylight, but it helps your family avoid a worse problem farther ahead.</description>
         <choices>
@@ -285,7 +289,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_3o9qf2j_chapter_2_path_2" ending="false">
+    <scene id="n_3o9qf2j_chapter_2_path_2" ending="false" locationId="loc_unassigned">
         <title>Press Onward</title>
         <description>You press onward despite the uncertainty. The quicker pace brings you closer to your destination, though everyone must conserve their strength.</description>
         <choices>
@@ -294,7 +298,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_3o9qf2j_next_chapter_2" ending="false">
+    <scene id="n_3o9qf2j_next_chapter_2" ending="false" locationId="loc_unassigned">
         <title>Chapter 2</title>
         <description>By the following morning, your family has recovered enough to travel. You check the wagon, ration the remaining supplies, and study the land ahead. Little supplies remain, and a final stretch of difficult country lies between you and the western settlement.</description>
         <choices>
@@ -306,7 +310,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_3o9qf2j_chapter_3_path_1" ending="false">
+    <scene id="n_3o9qf2j_chapter_3_path_1" ending="false" locationId="loc_unassigned">
         <title>Careful Progress</title>
         <description>You take time to assess the trail before moving on. The decision costs daylight, but it helps your family avoid a worse problem farther ahead.</description>
         <choices>
@@ -315,7 +319,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_3o9qf2j_chapter_3_path_2" ending="false">
+    <scene id="n_3o9qf2j_chapter_3_path_2" ending="false" locationId="loc_unassigned">
         <title>Press Onward</title>
         <description>You press onward despite the uncertainty. The quicker pace brings you closer to your destination, though everyone must conserve their strength.</description>
         <choices>
@@ -324,7 +328,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_3o9qf2j_next_chapter_3" ending="false">
+    <scene id="n_3o9qf2j_next_chapter_3" ending="false" locationId="loc_unassigned">
         <title>Chapter 3</title>
         <description>By the following morning, your family has recovered enough to travel. You check the wagon, ration the remaining supplies, and study the land ahead. Little supplies remain, and a final stretch of difficult country lies between you and the western settlement. Ahead, the trail divides once more. Your family looks to you to decide how to finish the journey.</description>
         <choices>
@@ -336,17 +340,17 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_3o9qf2j_ending_4_1" ending="true">
+    <scene id="n_3o9qf2j_ending_4_1" ending="true" locationId="loc_unassigned">
         <title>A New Beginning</title>
         <description>At sunset, you reach a sheltered stretch of country where several other families have stopped for the season. There is work to do and uncertainty ahead, but there is also room to build a home. You look back toward the trail and know that the journey is behind you.</description>
         <choices />
     </scene>
-    <scene id="n_3o9qf2j_ending_4_2" ending="true">
+    <scene id="n_3o9qf2j_ending_4_2" ending="true" locationId="loc_unassigned">
         <title>The Journey's End</title>
         <description>The final miles are difficult, and not every possession makes it to the end. Still, your family arrives safely. You have learned that a map can guide a traveler, but patience, judgment, and cooperation matter just as much.</description>
         <choices />
     </scene>
-    <scene id="n_rc5in8u_choice_1" ending="false">
+    <scene id="n_rc5in8u_choice_1" ending="false" locationId="loc_unassigned">
         <title>Take the shorter route across the low ground</title>
         <description>The direct route saves distance, but the wagon sinks deeper than expected. Your family must unload some cargo to free the wheels.</description>
         <choices>
@@ -355,7 +359,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_rc5in8u_choice_2" ending="false">
+    <scene id="n_rc5in8u_choice_2" ending="false" locationId="loc_unassigned">
         <title>Make a wide detour over firmer ground</title>
         <description>The detour costs most of the afternoon, but the wagon travels safely. From the ridge, you spot smoke rising beyond the next hill.</description>
         <choices>
@@ -364,7 +368,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_rc5in8u_next_chapter_1" ending="false">
+    <scene id="n_rc5in8u_next_chapter_1" ending="false" locationId="loc_unassigned">
         <title>The Trail Continues</title>
         <description>After considering what has happened, you gather your family and continue west. The immediate danger has passed, but the trail ahead presents another test: your supplies are limited, and the weather is changing.</description>
         <choices>
@@ -376,7 +380,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_rc5in8u_chapter_2_path_1" ending="false">
+    <scene id="n_rc5in8u_chapter_2_path_1" ending="false" locationId="loc_unassigned">
         <title>Careful Progress</title>
         <description>You take time to assess the trail before moving on. The decision costs daylight, but it helps your family avoid a worse problem farther ahead.</description>
         <choices>
@@ -385,7 +389,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_rc5in8u_chapter_2_path_2" ending="false">
+    <scene id="n_rc5in8u_chapter_2_path_2" ending="false" locationId="loc_unassigned">
         <title>Press Onward</title>
         <description>You press onward despite the uncertainty. The quicker pace brings you closer to your destination, though everyone must conserve their strength.</description>
         <choices>
@@ -394,7 +398,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_rc5in8u_next_chapter_2" ending="false">
+    <scene id="n_rc5in8u_next_chapter_2" ending="false" locationId="loc_unassigned">
         <title>Chapter 2</title>
         <description>By the following morning, your family has recovered enough to travel. You check the wagon, ration the remaining supplies, and study the land ahead. Little supplies remain, and a final stretch of difficult country lies between you and the western settlement.</description>
         <choices>
@@ -406,7 +410,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_rc5in8u_chapter_3_path_1" ending="false">
+    <scene id="n_rc5in8u_chapter_3_path_1" ending="false" locationId="loc_unassigned">
         <title>Careful Progress</title>
         <description>You take time to assess the trail before moving on. The decision costs daylight, but it helps your family avoid a worse problem farther ahead.</description>
         <choices>
@@ -415,7 +419,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_rc5in8u_chapter_3_path_2" ending="false">
+    <scene id="n_rc5in8u_chapter_3_path_2" ending="false" locationId="loc_unassigned">
         <title>Press Onward</title>
         <description>You press onward despite the uncertainty. The quicker pace brings you closer to your destination, though everyone must conserve their strength.</description>
         <choices>
@@ -424,7 +428,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_rc5in8u_next_chapter_3" ending="false">
+    <scene id="n_rc5in8u_next_chapter_3" ending="false" locationId="loc_unassigned">
         <title>Chapter 3</title>
         <description>By the following morning, your family has recovered enough to travel. You check the wagon, ration the remaining supplies, and study the land ahead. Little supplies remain, and a final stretch of difficult country lies between you and the western settlement. Ahead, the trail divides once more. Your family looks to you to decide how to finish the journey.</description>
         <choices>
@@ -436,17 +440,17 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_rc5in8u_ending_4_1" ending="true">
+    <scene id="n_rc5in8u_ending_4_1" ending="true" locationId="loc_unassigned">
         <title>A New Beginning</title>
         <description>At sunset, you reach a sheltered stretch of country where several other families have stopped for the season. There is work to do and uncertainty ahead, but there is also room to build a home. You look back toward the trail and know that the journey is behind you.</description>
         <choices />
     </scene>
-    <scene id="n_rc5in8u_ending_4_2" ending="true">
+    <scene id="n_rc5in8u_ending_4_2" ending="true" locationId="loc_unassigned">
         <title>The Journey's End</title>
         <description>The final miles are difficult, and not every possession makes it to the end. Still, your family arrives safely. You have learned that a map can guide a traveler, but patience, judgment, and cooperation matter just as much.</description>
         <choices />
     </scene>
-    <scene id="n_yg1agzu_choice_1" ending="false">
+    <scene id="n_yg1agzu_choice_1" ending="false" locationId="loc_unassigned">
         <title>Travel with the group</title>
         <description>The group offers safety and shared labor, but its slower pace means you will have less control over your route.</description>
         <choices>
@@ -455,7 +459,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_yg1agzu_choice_2" ending="false">
+    <scene id="n_yg1agzu_choice_2" ending="false" locationId="loc_unassigned">
         <title>Travel independently</title>
         <description>You thank the group and plan to leave early. You will keep your freedom, but your family will have no companions if trouble appears.</description>
         <choices>
@@ -464,7 +468,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_yg1agzu_next_chapter_1" ending="false">
+    <scene id="n_yg1agzu_next_chapter_1" ending="false" locationId="loc_unassigned">
         <title>The Trail Continues</title>
         <description>After considering what has happened, you gather your family and continue west. The immediate danger has passed, but the trail ahead presents another test: your supplies are limited, and the weather is changing.</description>
         <choices>
@@ -476,7 +480,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_yg1agzu_chapter_2_path_1" ending="false">
+    <scene id="n_yg1agzu_chapter_2_path_1" ending="false" locationId="loc_unassigned">
         <title>Careful Progress</title>
         <description>You take time to assess the trail before moving on. The decision costs daylight, but it helps your family avoid a worse problem farther ahead.</description>
         <choices>
@@ -485,7 +489,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_yg1agzu_chapter_2_path_2" ending="false">
+    <scene id="n_yg1agzu_chapter_2_path_2" ending="false" locationId="loc_unassigned">
         <title>Press Onward</title>
         <description>You press onward despite the uncertainty. The quicker pace brings you closer to your destination, though everyone must conserve their strength.</description>
         <choices>
@@ -494,7 +498,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_yg1agzu_next_chapter_2" ending="false">
+    <scene id="n_yg1agzu_next_chapter_2" ending="false" locationId="loc_unassigned">
         <title>Chapter 2</title>
         <description>By the following morning, your family has recovered enough to travel. You check the wagon, ration the remaining supplies, and study the land ahead. Little supplies remain, and a final stretch of difficult country lies between you and the western settlement. Ahead, the trail divides once more. Your family looks to you to decide how to finish the journey.</description>
         <choices>
@@ -506,17 +510,17 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_yg1agzu_ending_3_1" ending="true">
+    <scene id="n_yg1agzu_ending_3_1" ending="true" locationId="loc_unassigned">
         <title>A New Beginning</title>
         <description>The trail finally opens into a broad valley. Your family is tired, but the land is fertile and a small settlement has begun to take shape nearby. You have reached the frontier with your family together. The journey has changed you, but the choices you made have given your family a chance to begin again.</description>
         <choices />
     </scene>
-    <scene id="n_yg1agzu_ending_3_2" ending="true">
+    <scene id="n_yg1agzu_ending_3_2" ending="true" locationId="loc_unassigned">
         <title>The Journey's End</title>
         <description>At sunset, you reach a sheltered stretch of country where several other families have stopped for the season. There is work to do and uncertainty ahead, but there is also room to build a home. You look back toward the trail and know that the journey is behind you.</description>
         <choices />
     </scene>
-    <scene id="n_fq0pacf_choice_1" ending="false">
+    <scene id="n_fq0pacf_choice_1" ending="false" locationId="loc_unassigned">
         <title>Follow the tracks immediately</title>
         <description>You find the horse caught in brush a short distance away. Recovering it takes time, but you avoid losing an essential animal.</description>
         <choices>
@@ -525,7 +529,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_fq0pacf_choice_2" ending="false">
+    <scene id="n_fq0pacf_choice_2" ending="false" locationId="loc_unassigned">
         <title>Secure the camp before searching</title>
         <description>You gather the children and check the supplies first. The horse is eventually found, though its tracks lead toward a rocky stretch of trail.</description>
         <choices>
@@ -534,7 +538,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_fq0pacf_next_chapter_1" ending="false">
+    <scene id="n_fq0pacf_next_chapter_1" ending="false" locationId="loc_unassigned">
         <title>The Trail Continues</title>
         <description>After considering what has happened, you gather your family and continue west. The immediate danger has passed, but the trail ahead presents another test: your supplies are limited, and the weather is changing.</description>
         <choices>
@@ -546,7 +550,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_fq0pacf_chapter_2_path_1" ending="false">
+    <scene id="n_fq0pacf_chapter_2_path_1" ending="false" locationId="loc_unassigned">
         <title>Careful Progress</title>
         <description>You take time to assess the trail before moving on. The decision costs daylight, but it helps your family avoid a worse problem farther ahead.</description>
         <choices>
@@ -555,7 +559,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_fq0pacf_chapter_2_path_2" ending="false">
+    <scene id="n_fq0pacf_chapter_2_path_2" ending="false" locationId="loc_unassigned">
         <title>Press Onward</title>
         <description>You press onward despite the uncertainty. The quicker pace brings you closer to your destination, though everyone must conserve their strength. The children are tired and keep asking "are we there yet?".</description>
         <choices>
@@ -564,7 +568,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_fq0pacf_next_chapter_2" ending="false">
+    <scene id="n_fq0pacf_next_chapter_2" ending="false" locationId="loc_unassigned">
         <title>Chapter 2</title>
         <description>By the following morning, your family has recovered enough to travel. You check the wagon, ration the remaining supplies, and study the land ahead. Little supplies remain, and a final stretch of difficult country lies between you and the western settlement. Ahead, the trail divides once more. Your family looks to you to decide how to finish the journey.</description>
         <choices>
@@ -576,17 +580,17 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_fq0pacf_ending_3_1" ending="true">
+    <scene id="n_fq0pacf_ending_3_1" ending="true" locationId="loc_unassigned">
         <title>A New Beginning</title>
         <description>The trail finally opens into a broad valley. Your family is tired, but the land is fertile and a small settlement has begun to take shape nearby. You have reached the frontier with your family together. The journey has changed you, but the choices you made have given your family a chance to begin again.</description>
         <choices />
     </scene>
-    <scene id="n_fq0pacf_ending_3_2" ending="true">
+    <scene id="n_fq0pacf_ending_3_2" ending="true" locationId="loc_unassigned">
         <title>The Journey's End</title>
         <description>At sunset, you reach a sheltered stretch of country where several other families have stopped for the season. There is work to do and uncertainty ahead, but there is also room to build a home. You look back toward the trail and know that the journey is behind you.</description>
         <choices />
     </scene>
-    <scene id="n_2zsd06d_choice_1" ending="false">
+    <scene id="n_2zsd06d_choice_1" ending="false" locationId="loc_unassigned">
         <title>Move the wagon to higher ground</title>
         <description>You wake everyone and move the wagon before the bank gives way. The family is exhausted, but the supplies remain dry.</description>
         <choices>
@@ -595,7 +599,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_2zsd06d_choice_2" ending="false">
+    <scene id="n_2zsd06d_choice_2" ending="false" locationId="loc_unassigned">
         <title>Stay and reinforce the camp</title>
         <description>You stack stones and pull the wagon farther from the edge. The water recedes by morning, but the soaked ground makes departure difficult.</description>
         <choices>
@@ -604,7 +608,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_2zsd06d_next_chapter_1" ending="false">
+    <scene id="n_2zsd06d_next_chapter_1" ending="false" locationId="loc_unassigned">
         <title>The Trail Continues</title>
         <description>After considering what has happened, you gather your family and continue west. The immediate danger has passed, but the trail ahead presents another test: your supplies are limited, and the weather is changing.</description>
         <choices>
@@ -616,7 +620,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_2zsd06d_chapter_2_path_1" ending="false">
+    <scene id="n_2zsd06d_chapter_2_path_1" ending="false" locationId="loc_unassigned">
         <title>Careful Progress</title>
         <description>You take time to assess the trail before moving on. The decision costs daylight, but it helps your family avoid a worse problem farther ahead.</description>
         <choices>
@@ -625,7 +629,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_2zsd06d_chapter_2_path_2" ending="false">
+    <scene id="n_2zsd06d_chapter_2_path_2" ending="false" locationId="loc_unassigned">
         <title>Press Onward</title>
         <description>You press onward despite the uncertainty. The quicker pace brings you closer to your destination, though everyone must conserve their strength.The children are tired and keep asking "are we there yet?".</description>
         <choices>
@@ -634,7 +638,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_2zsd06d_next_chapter_2" ending="false">
+    <scene id="n_2zsd06d_next_chapter_2" ending="false" locationId="loc_unassigned">
         <title>Chapter 2</title>
         <description>By the following morning, your family has recovered enough to travel. You check the wagon, ration the remaining supplies, and study the land ahead. Little supplies remain, and a final stretch of difficult country lies between you and the western settlement. Ahead, the trail divides once more. Your family looks to you to decide how to finish the journey.</description>
         <choices>
@@ -646,17 +650,17 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_2zsd06d_ending_3_1" ending="true">
+    <scene id="n_2zsd06d_ending_3_1" ending="true" locationId="loc_unassigned">
         <title>A New Beginning</title>
         <description>The trail finally opens into a broad valley. Your family is tired, but the land is fertile and a small settlement has begun to take shape nearby. You have reached the frontier with your family together. The journey has changed you, but the choices you made have given your family a chance to begin again.</description>
         <choices />
     </scene>
-    <scene id="n_2zsd06d_ending_3_2" ending="true">
+    <scene id="n_2zsd06d_ending_3_2" ending="true" locationId="loc_unassigned">
         <title>The Journey's End</title>
         <description>At sunset, you reach a sheltered stretch of country where several other families have stopped for the season. There is work to do and uncertainty ahead, but there is also room to build a home. You look back toward the trail and know that the journey is behind you.</description>
         <choices />
     </scene>
-    <scene id="n_y59nsj8_choice_1" ending="false">
+    <scene id="n_y59nsj8_choice_1" ending="false" locationId="loc_unassigned">
         <title>Cross the river while there is daylight</title>
         <description>You guide the family through a shallow stretch. The crossing is cold and difficult, but the suspicious figures remain on the far bank.</description>
         <choices>
@@ -665,7 +669,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_y59nsj8_choice_2" ending="false">
+    <scene id="n_y59nsj8_choice_2" ending="false" locationId="loc_unassigned">
         <title>Wait until the strangers leave</title>
         <description>You hide among the willows until the sounds fade. You preserve your strength, but lose valuable daylight.</description>
         <choices>
@@ -674,7 +678,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_y59nsj8_next_chapter_1" ending="false">
+    <scene id="n_y59nsj8_next_chapter_1" ending="false" locationId="loc_unassigned">
         <title>The Trail Continues</title>
         <description>After considering what has happened, you gather your family and continue west. The immediate danger has passed, but the trail ahead presents another test: your supplies are limited, and the weather is changing.</description>
         <choices>
@@ -686,7 +690,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_y59nsj8_chapter_2_path_1" ending="false">
+    <scene id="n_y59nsj8_chapter_2_path_1" ending="false" locationId="loc_unassigned">
         <title>Careful Progress</title>
         <description>You take time to assess the trail before moving on. The decision costs daylight, but it helps your family avoid a worse problem farther ahead.</description>
         <choices>
@@ -695,7 +699,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_y59nsj8_chapter_2_path_2" ending="false">
+    <scene id="n_y59nsj8_chapter_2_path_2" ending="false" locationId="loc_unassigned">
         <title>Press Onward</title>
         <description>You press onward despite the uncertainty. The quicker pace brings you closer to your destination, though everyone must conserve their strength.The children are tired and keep asking "are we there yet?".</description>
         <choices>
@@ -704,7 +708,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_y59nsj8_next_chapter_2" ending="false">
+    <scene id="n_y59nsj8_next_chapter_2" ending="false" locationId="loc_unassigned">
         <title>Chapter 2</title>
         <description>By the following morning, your family has recovered enough to travel. You check the wagon, ration the remaining supplies, and study the land ahead. Little supplies remain, and a final stretch of difficult country lies between you and the western settlement. Ahead, the trail divides once more. Your family looks to you to decide how to finish the journey.</description>
         <choices>
@@ -716,17 +720,17 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_y59nsj8_ending_3_1" ending="true">
+    <scene id="n_y59nsj8_ending_3_1" ending="true" locationId="loc_unassigned">
         <title>A New Beginning</title>
         <description>The trail finally opens into a broad valley. Your family is tired, but the land is fertile and a small settlement has begun to take shape nearby. You have reached the frontier with your family together. The journey has changed you, but the choices you made have given your family a chance to begin again.</description>
         <choices />
     </scene>
-    <scene id="n_y59nsj8_ending_3_2" ending="true">
+    <scene id="n_y59nsj8_ending_3_2" ending="true" locationId="loc_unassigned">
         <title>The Journey's End</title>
         <description>At sunset, you reach a sheltered stretch of country where several other families have stopped for the season. There is work to do and uncertainty ahead, but there is also room to build a home. You look back toward the trail and know that the journey is behind you.</description>
         <choices />
     </scene>
-    <scene id="n_6fmeln9_choice_1" ending="false">
+    <scene id="n_6fmeln9_choice_1" ending="false" locationId="loc_unassigned">
         <title>Offer a small amount of food</title>
         <description>You place food on the ground and step back. The first man takes it and leaves, though you cannot be sure the others have gone.</description>
         <choices>
@@ -735,7 +739,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_6fmeln9_choice_2" ending="false">
+    <scene id="n_6fmeln9_choice_2" ending="false" locationId="loc_unassigned">
         <title>Back away toward open ground</title>
         <description>You retreat without turning your back. The men do not follow, and you eventually reach a safer stretch of riverbank.</description>
         <choices>
@@ -744,7 +748,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_6fmeln9_next_chapter_1" ending="false">
+    <scene id="n_6fmeln9_next_chapter_1" ending="false" locationId="loc_unassigned">
         <title>The Trail Continues</title>
         <description>After considering what has happened, you gather your family and continue west. The immediate danger has passed, but the trail ahead presents another test: your supplies are limited, and the weather is changing.</description>
         <choices>
@@ -756,7 +760,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_6fmeln9_chapter_2_path_1" ending="false">
+    <scene id="n_6fmeln9_chapter_2_path_1" ending="false" locationId="loc_unassigned">
         <title>Careful Progress</title>
         <description>You take time to assess the trail before moving on. The decision costs daylight, but it helps your family avoid a worse problem farther ahead.</description>
         <choices>
@@ -765,7 +769,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_6fmeln9_chapter_2_path_2" ending="false">
+    <scene id="n_6fmeln9_chapter_2_path_2" ending="false" locationId="loc_unassigned">
         <title>Press Onward</title>
         <description>You press onward despite the uncertainty. The quicker pace brings you closer to your destination, though everyone must conserve their strength. The children are tired and keep asking "are we there yet?".</description>
         <choices>
@@ -774,7 +778,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_6fmeln9_next_chapter_2" ending="false">
+    <scene id="n_6fmeln9_next_chapter_2" ending="false" locationId="loc_unassigned">
         <title>Chapter 2</title>
         <description>By the following morning, your family has recovered enough to travel. You check the wagon, ration the remaining supplies, and study the land ahead. Little supplies remain, and a final stretch of difficult country lies between you and the western settlement. Ahead, the trail divides once more. Your family looks to you to decide how to finish the journey.</description>
         <choices>
@@ -786,17 +790,17 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_6fmeln9_ending_3_1" ending="true">
+    <scene id="n_6fmeln9_ending_3_1" ending="true" locationId="loc_unassigned">
         <title>A New Beginning</title>
         <description>The trail finally opens into a broad valley. Your family is tired, but the land is fertile and a small settlement has begun to take shape nearby. You have reached the frontier with your family together. The journey has changed you, but the choices you made have given your family a chance to begin again.</description>
         <choices />
     </scene>
-    <scene id="n_6fmeln9_ending_3_2" ending="true">
+    <scene id="n_6fmeln9_ending_3_2" ending="true" locationId="loc_unassigned">
         <title>The Journey's End</title>
         <description>At sunset, you reach a sheltered stretch of country where several other families have stopped for the season. There is work to do and uncertainty ahead, but there is also room to build a home. You look back toward the trail and know that the journey is behind you.</description>
         <choices />
     </scene>
-    <scene id="n_fk7ip9l_choice_1" ending="false">
+    <scene id="n_fk7ip9l_choice_1" ending="false" locationId="loc_unassigned">
         <title>Accept his directions cautiously</title>
         <description>You mark the location on your map and agree to follow at a distance. The information gives you a possible advantage, but you remain alert.</description>
         <choices>
@@ -805,7 +809,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_fk7ip9l_choice_2" ending="false">
+    <scene id="n_fk7ip9l_choice_2" ending="false" locationId="loc_unassigned">
         <title>Ask him to prove he knows the route</title>
         <description>You ask him to describe landmarks along the river. His details match what you have heard in town, and you decide he may be useful.</description>
         <choices>
@@ -814,7 +818,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_fk7ip9l_next_chapter_1" ending="false">
+    <scene id="n_fk7ip9l_next_chapter_1" ending="false" locationId="loc_unassigned">
         <title>The Trail Continues</title>
         <description>After considering what has happened, you gather your family and continue west. The immediate danger has passed, but the trail ahead presents another test: your supplies are limited, and the weather is changing.</description>
         <choices>
@@ -826,7 +830,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_fk7ip9l_chapter_2_path_1" ending="false">
+    <scene id="n_fk7ip9l_chapter_2_path_1" ending="false" locationId="loc_unassigned">
         <title>Careful Progress</title>
         <description>You take time to assess the trail before moving on. The decision costs daylight, but it helps your family avoid a worse problem farther ahead.</description>
         <choices>
@@ -835,7 +839,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_fk7ip9l_chapter_2_path_2" ending="false">
+    <scene id="n_fk7ip9l_chapter_2_path_2" ending="false" locationId="loc_unassigned">
         <title>Press Onward</title>
         <description>You press onward despite the uncertainty. The quicker pace brings you closer to your destination, though everyone must conserve their strength. The children are tired and keep asking "are we there yet?".</description>
         <choices>
@@ -844,7 +848,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_fk7ip9l_next_chapter_2" ending="false">
+    <scene id="n_fk7ip9l_next_chapter_2" ending="false" locationId="loc_unassigned">
         <title>Chapter 2</title>
         <description>By the following morning, your family has recovered enough to travel. You check the wagon, ration the remaining supplies, and study the land ahead. Little supplies remain, and a final stretch of difficult country lies between you and the western settlement. The final stretch is now in sight. You must choose where to make your new home.</description>
         <choices>
@@ -856,7 +860,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_fk7ip9l_chapter_3_path_1" ending="false">
+    <scene id="n_fk7ip9l_chapter_3_path_1" ending="false" locationId="loc_unassigned">
         <title>Careful Progress</title>
         <description>You take time to assess the trail before moving on. The decision costs daylight, but it helps your family avoid a worse problem farther ahead.</description>
         <choices>
@@ -865,7 +869,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_fk7ip9l_chapter_3_path_2" ending="false">
+    <scene id="n_fk7ip9l_chapter_3_path_2" ending="false" locationId="loc_unassigned">
         <title>Press Onward</title>
         <description>You press onward despite the uncertainty. The quicker pace brings you closer to your destination, though everyone must conserve their strength. The children are tired and keep asking "are we there yet?".</description>
         <choices>
@@ -874,7 +878,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_fk7ip9l_next_chapter_3" ending="false">
+    <scene id="n_fk7ip9l_next_chapter_3" ending="false" locationId="loc_unassigned">
         <title>Chapter 3</title>
         <description>By the following morning, your family has recovered enough to travel. You check the wagon, ration the remaining supplies, and study the land ahead. Little supplies remain, and a final stretch of difficult country lies between you and the western settlement. Ahead, the trail divides once more. Your family looks to you to decide how to finish the journey.</description>
         <choices>
@@ -886,17 +890,17 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_fk7ip9l_ending_4_1" ending="true">
+    <scene id="n_fk7ip9l_ending_4_1" ending="true" locationId="loc_unassigned">
         <title>A New Beginning</title>
         <description>At sunset, you reach a sheltered stretch of country where several other families have stopped for the season. There is work to do and uncertainty ahead, but there is also room to build a home. You look back toward the trail and know that the journey is behind you.</description>
         <choices />
     </scene>
-    <scene id="n_fk7ip9l_ending_4_2" ending="true">
+    <scene id="n_fk7ip9l_ending_4_2" ending="true" locationId="loc_ending">
         <title>The Journey's End</title>
         <description>The final miles are difficult, and not every possession makes it to the end. Still, your family arrives safely. You have learned that a map can guide a traveler, but patience, judgment, and cooperation matter just as much.</description>
         <choices />
     </scene>
-    <scene id="n_6hah1e4_choice_1" ending="false">
+    <scene id="n_6hah1e4_choice_1" ending="false" locationId="loc_unassigned">
         <title>Continue along the river</title>
         <description>You keep the water in sight and accept the risk of meeting other travelers.</description>
         <choices>
@@ -905,7 +909,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_6hah1e4_choice_2" ending="false">
+    <scene id="n_6hah1e4_choice_2" ending="false" locationId="loc_unassigned">
         <title>Turn inland toward higher ground</title>
         <description>You leave the river behind and search for a route with fewer people and firmer ground.</description>
         <choices>
@@ -914,7 +918,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_6hah1e4_next_chapter_1" ending="false">
+    <scene id="n_6hah1e4_next_chapter_1" ending="false" locationId="loc_unassigned">
         <title>The Trail Continues</title>
         <description>After considering what has happened, you gather your family and continue west. The immediate danger has passed, but the trail ahead presents another test: your supplies are limited, and the weather is changing.</description>
         <choices>
@@ -926,7 +930,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_6hah1e4_chapter_2_path_1" ending="false">
+    <scene id="n_6hah1e4_chapter_2_path_1" ending="false" locationId="loc_unassigned">
         <title>Careful Progress</title>
         <description>You take time to assess the trail before moving on. The decision costs daylight, but it helps your family avoid a worse problem farther ahead.</description>
         <choices>
@@ -935,7 +939,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_6hah1e4_chapter_2_path_2" ending="false">
+    <scene id="n_6hah1e4_chapter_2_path_2" ending="false" locationId="loc_unassigned">
         <title>Press Onward</title>
         <description>You press onward despite the uncertainty. The quicker pace brings you closer to your destination, though everyone must conserve their strength. The children are tired and keep asking "are we there yet?".</description>
         <choices>
@@ -944,7 +948,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_6hah1e4_next_chapter_2" ending="false">
+    <scene id="n_6hah1e4_next_chapter_2" ending="false" locationId="loc_unassigned">
         <title>Chapter 2</title>
         <description>By the following morning, your family has recovered enough to travel. You check the wagon, ration the remaining supplies, and study the land ahead. Little supplies remain, and a final stretch of difficult country lies between you and the western settlement. The final stretch is now in sight. You must choose where to make your new home.</description>
         <choices>
@@ -956,7 +960,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_6hah1e4_chapter_3_path_1" ending="false">
+    <scene id="n_6hah1e4_chapter_3_path_1" ending="false" locationId="loc_unassigned">
         <title>Careful Progress</title>
         <description>You take time to assess the trail before moving on. The decision costs daylight, but it helps your family avoid a worse problem farther ahead.</description>
         <choices>
@@ -965,7 +969,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_6hah1e4_chapter_3_path_2" ending="false">
+    <scene id="n_6hah1e4_chapter_3_path_2" ending="false" locationId="loc_unassigned">
         <title>Press Onward</title>
         <description>You press onward despite the uncertainty. The quicker pace brings you closer to your destination, though everyone must conserve their strength. The children are tired and keep asking "are we there yet?".</description>
         <choices>
@@ -974,7 +978,7 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_6hah1e4_next_chapter_3" ending="false">
+    <scene id="n_6hah1e4_next_chapter_3" ending="false" locationId="loc_unassigned">
         <title>Chapter 3</title>
         <description>By the following morning, your family has recovered enough to travel. You check the wagon, ration the remaining supplies, and study the land ahead. Little supplies remain, and a final stretch of difficult country lies between you and the western settlement. Ahead, the trail divides once more. Your family looks to you to decide how to finish the journey.</description>
         <choices>
@@ -986,32 +990,32 @@
             </choice>
         </choices>
     </scene>
-    <scene id="n_6hah1e4_ending_4_1" ending="true">
+    <scene id="n_6hah1e4_ending_4_1" ending="true" locationId="loc_ending">
         <title>A New Beginning</title>
         <description>At sunset, you reach a sheltered stretch of country where several other families have stopped for the season. There is work to do and uncertainty ahead, but there is also room to build a home. You look back toward the trail and know that the journey is behind you.</description>
         <choices />
     </scene>
-    <scene id="n_6hah1e4_ending_4_2" ending="true">
+    <scene id="n_6hah1e4_ending_4_2" ending="true" locationId="loc_ending">
         <title>The Journey's End</title>
         <description>The final miles are difficult, and not every possession makes it to the end. Still, your family arrives safely. You have learned that a map can guide a traveler, but patience, judgment, and cooperation matter just as much.</description>
         <choices />
     </scene>
-    <scene id="n_fk7ip9l_corrected_ending_1" ending="true">
+    <scene id="n_fk7ip9l_corrected_ending_1" ending="true" locationId="loc_ending">
         <title>A New Beginning</title>
         <description>At sunset, you reach a sheltered stretch of country where several other families have stopped for the season. There is work to do and uncertainty ahead, but there is also room to build a home. You look back toward the trail and know that the journey is behind you.</description>
         <choices />
     </scene>
-    <scene id="n_fk7ip9l_corrected_ending_2" ending="true">
+    <scene id="n_fk7ip9l_corrected_ending_2" ending="true" locationId="loc_ending">
         <title>The Journey's End</title>
         <description>The final miles are difficult, and not every possession makes it to the end. Still, your family arrives safely. You have learned that a map can guide a traveler, but patience, judgment, and cooperation matter just as much.</description>
         <choices />
     </scene>
-    <scene id="n_6hah1e4_corrected_ending_1" ending="true">
+    <scene id="n_6hah1e4_corrected_ending_1" ending="true" locationId="loc_ending">
         <title>A New Beginning</title>
         <description>At sunset, you reach a sheltered stretch of country where several other families have stopped for the season. There is work to do and uncertainty ahead, but there is also room to build a home. You look back toward the trail and know that the journey is behind you.</description>
         <choices />
     </scene>
-    <scene id="n_6hah1e4_corrected_ending_2" ending="true">
+    <scene id="n_6hah1e4_corrected_ending_2" ending="true" locationId="loc_ending">
         <title>The Journey's End</title>
         <description>The final miles are difficult, and not every possession makes it to the end. Still, your family arrives safely. You have learned that a map can guide a traveler, but patience, judgment, and cooperation matter just as much.</description>
         <choices />
