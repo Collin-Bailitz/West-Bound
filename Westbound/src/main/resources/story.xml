@@ -1,4 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
+<?xml-stylesheet type="text/xsl" href="trail-guide.xsl"?>
 <!DOCTYPE story SYSTEM "story.dtd">
 <story  xmlns="http://westbound.example/story"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -179,7 +180,7 @@
         </choices>
     </scene>
     <scene id="n_fq0pacf" ending="false" locationId="loc_unassigned">
-        <title>N Fq0Pacf</title>
+        <title>Sleep under the trees</title>
         <description>You settle beneath the trees and keep the wagon close. During the night, an unfamiliar animal circles the camp. In the morning, you find that one of the horses has pulled loose from its tether.</description>
         <choices>
             <choice id="n_fq0pacf_choice_1_option" nextScene="n_fq0pacf_choice_1">
@@ -191,7 +192,7 @@
         </choices>
     </scene>
     <scene id="n_2zsd06d" ending="false" locationId="loc_unassigned">
-        <title>N 2Zsd06D</title>
+        <title>Sleep near the river</title>
         <description>You camp close to the river, where water is easy to collect. Before dawn, rain begins upstream. The river grows louder, and your family wakes to find the water approaching the edge of camp.</description>
         <choices>
             <choice id="n_2zsd06d_choice_1_option" nextScene="n_2zsd06d_choice_1">
