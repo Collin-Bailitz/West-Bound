@@ -127,17 +127,45 @@ public class StoryService {
         }
 
         try (InputStream in = locationsUrl.openStream()) {
+            SchemaFactory schemaFactory =
+                    SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+
+            schemaFactory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+
+            URL schemaUrl = StoryService.class.getResource("/locations.xsd");
+
+            if (schemaUrl == null) {
+                throw new IllegalStateException("Locations schema not found");
+            }
+
+            Schema schema = schemaFactory.newSchema(schemaUrl);
+
+
+
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
 
             factory.setNamespaceAware(true);
             factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
             factory.setXIncludeAware(false);
             factory.setExpandEntityReferences(false);
-
+            factory.setSchema(schema);
             InputSource inputSource = new InputSource(in);
             inputSource.setSystemId(locationsUrl.toExternalForm());
 
             DocumentBuilder builder = factory.newDocumentBuilder();
+            builder.setErrorHandler(new DefaultHandler() {
+                @Override
+                public void error(SAXParseException e) throws SAXException {
+                    throw e;
+                }
+
+                @Override
+                public void fatalError(SAXParseException e) throws SAXException {
+                    throw e;
+                }
+            });
+
+
             Document doc = builder.parse(inputSource);
 
             NodeList locationNodes = doc.getElementsByTagNameNS(
