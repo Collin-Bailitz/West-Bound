@@ -27,5 +27,8 @@
         <p class="progress">Choices made so far: ${state.choiceCount}</p>
     </main>
 </div>
+<form action="${pageContext.request.contextPath}/logout" method="post">
+    <button type="submit">Log Out</button>
+</form>
 </body>
 </html>

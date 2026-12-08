@@ -1,5 +1,6 @@
 package com.westbound.westbound.controller;
 
+import com.westbound.westbound.service.PlayerService;
 import com.westbound.westbound.model.GameState;
 import com.westbound.westbound.model.Scene;
 import com.westbound.westbound.service.GameService;
@@ -19,14 +20,17 @@ public class GameServlet extends HttpServlet {
 
     private GameService gameService;
     private boolean storyLoaded;
-
+    private PlayerService playerService;
     @Override
     public void init() {
         try {
             gameService = new GameService(new StoryService("/story.xml"));
+            playerService = new PlayerService();
             storyLoaded = true;
         } catch (RuntimeException e) {
-            getServletContext().log("Story failed to load: " + e.getMessage(), e);
+            getServletContext().log(
+                    "Application initialization failed: " + e.getMessage(), e
+            );
         }
     }
 
@@ -45,7 +49,15 @@ public class GameServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
         GameState state = getState(req);
+
         if (state == null) {
+            String username = getRememberedUsername(req);
+
+            if (username != null) {
+                HttpSession session = req.getSession(true);
+                session.setAttribute("username", username);
+            }
+
             redirectTo(req, resp, "/index.jsp");
             return;
         }
@@ -78,6 +90,35 @@ public class GameServlet extends HttpServlet {
                 showError(req, resp, 400, "That choice isn't available right now.");
                 return;
             }
+
+// Check whether the player reached an ending
+            if (state.isGameOver()) {
+
+                HttpSession session = req.getSession(false);
+
+                if (session != null) {
+                    String username = (String) session.getAttribute("username");
+
+                    if (username != null) {
+                        Scene endingScene = gameService.getCurrentScene(state);
+
+                        String endingId;
+
+                        if ("A New Beginning".equals(endingScene.getTitle())) {
+                            endingId = "new_beginning";
+                        } else if ("The Journey's End".equals(endingScene.getTitle())) {
+                            endingId = "journeys_end";
+                        } else {
+                            endingId = null;
+                        }
+
+                        if (endingId != null) {
+                            playerService.addEnding(username, endingId);
+                        }
+                    }
+                }
+            }
+
             redirectTo(req, resp, "/game");
             return;
         }
@@ -100,5 +141,24 @@ public class GameServlet extends HttpServlet {
         resp.setStatus(status);
         req.setAttribute("errorMessage", message);
         req.getRequestDispatcher("/WEB-INF/views/error.jsp").forward(req, resp);
+    }
+    private String getRememberedUsername(HttpServletRequest req) {
+
+        jakarta.servlet.http.Cookie[] cookies = req.getCookies();
+
+        if (cookies == null) {
+            return null;
+        }
+
+        for (jakarta.servlet.http.Cookie cookie : cookies) {
+
+            if ("westboundRemember".equals(cookie.getName())) {
+                return playerService.findUsernameByRememberToken(
+                        cookie.getValue()
+                );
+            }
+        }
+
+        return null;
     }
 }

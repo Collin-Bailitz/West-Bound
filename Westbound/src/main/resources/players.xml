@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<players>
+    <player username="simone">
+        <password>password123</password>
+        <endings>
+        </endings>
+    </player>
+
+    <player username="player2">
+        <password>password456</password>
+        <endings>
+        </endings>
+    </player>
+</players>

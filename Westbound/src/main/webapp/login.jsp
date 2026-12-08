@@ -8,26 +8,27 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
     <title>WestBound Login</title>
 </head>
 <body>
-<h1>WestBound Login</h1>
+<h1 style="color:antiquewhite">WestBound Login</h1>
 <% if ("true".equals(request.getParameter("error"))) { %>
 <p style="color: red;">Invalid username or password.</p>
 <% } %>
 <form action="login" method="post">
-    <label>Username:</label>
+    <label style="color:antiquewhite">Username:</label>
     <input type="text" name="username" required>
 
-    <label>Password:</label>
+    <label style="color:antiquewhite">Password:</label>
     <input type="password" name="password" required>
 
-    <label>
+    <label style="color:antiquewhite">
         <input type="checkbox" name="rememberMe">
         Remember me
     </label>
 
-    <button type="submit">Log In</button>
+    <button type="submit" class="btn-primary">Log In</button>
 </form>
 </body>
 </html>

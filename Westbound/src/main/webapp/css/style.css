@@ -178,6 +178,7 @@ h1::after {
     color: var(--gold);
 }
 
+
 .error-card { border-color: var(--rust); }
 .error-card h1 { color: var(--rust); }
 .error-card a { color: var(--rust-dark); font-weight: bold; }
@@ -192,3 +193,4 @@ h1::after {
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
 }
+
