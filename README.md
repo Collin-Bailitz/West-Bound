@@ -187,8 +187,13 @@ Once the server has started, access the application through:
 ```text
 http://localhost:8080/westbound/
 ```
-
 *Note: The URL assumes Tomcat is running on port 8080 and the application context path is `/westbound`. Adjust these values if your configuration differs.*
+
+### 4.a Player Login
+
+The login system within this application runs off of Westbound/data/players.xml. To log in, use one of the username/password attribute pairs or make your own in the file. 
+
+
 
 ## Player Accounts and Data Persistence
 
