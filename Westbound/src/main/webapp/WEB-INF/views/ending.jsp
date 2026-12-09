@@ -24,7 +24,7 @@
     </main>
 </div>
 <form action="${pageContext.request.contextPath}/logout" method="post">
-    <button type="submit">Log Out</button>
+    <button type="submit" class="btn-primary">Log Out</button>
 </form>
 </body>
 </html>

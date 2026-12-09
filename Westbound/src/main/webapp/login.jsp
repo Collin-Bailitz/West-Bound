@@ -18,9 +18,9 @@
 <% } %>
 <form action="login" method="post">
     <label style="color:antiquewhite">Username:</label>
-    <input type="text" name="username" required>
+    <input type="text" style="font-family: Georgia, Palatino Linotype, Book Antiqua, serif" name="username" required>
 
-    <label style="color:antiquewhite">Password:</label>
+    <label style="color:antiquewhite" style="font-family: Georgia, Palatino Linotype, Book Antiqua, serif">Password:</label>
     <input type="password" name="password" required>
 
     <label style="color:antiquewhite">
